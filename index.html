@@ -478,6 +478,18 @@
     .path code { white-space: pre-wrap; word-break: break-all; }
   }
 </style>
+<script>
+  // A theme picked with the toggle beats the system's. Set here, before the first paint.
+  (function () {
+    var rules = document.querySelector('style').sheet.cssRules, dark;
+    for (var i = 0; i < rules.length; i++) if (rules[i].media && /prefers-color-scheme/.test(rules[i].media.mediaText)) dark = rules[i];
+    window.guideTheme = function (t) {
+      dark.media.mediaText = t === 'dark' ? 'screen' : t === 'light' ? 'not all' : '(prefers-color-scheme: dark)';
+    };
+    try { window.guideTheme(localStorage.getItem('de10lite-theme')); } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="ui.css">
 </head>
 <body>
 
@@ -926,7 +938,7 @@
   <p class="foot-by">Written and maintained by <strong>Elias Antoun</strong> &middot; Notre Dame University &ndash; Louaize</p>
   <!-- EDIT: add your email or office hours to the line below -->
   <p>Questions or problems? Get in touch.</p>
-  <p>The pin assignments, signal polarity and board diagram on this page are taken from the <em>DE10-Lite User Manual</em> (Terasic, 17 October 2022). The DE10-Lite board, the Control Panel and the System Builder are made by Terasic; Quartus Prime and MAX 10 are Altera products. Redistributed here for coursework only.</p>
+  <p>The pin assignments, signal polarity and board diagram on this page are taken from the <em>DE10-Lite User Manual</em> (Terasic, 17 October 2022). The DE10-Lite board, the Control Panel and the System Builder are made by Terasic; Quartus Prime and MAX 10 are Altera products. Redistributed here for coursework only. The interactions are adapted from <a href="https://lab.xevrion.dev/">ui lab</a> by Yash Bavadiya.</p>
   <p><button class="btn-quiet" type="button" id="resetall">Reset all progress</button></p>
   <p class="copyright">&copy; 2026 Elias Antoun</p>
 </footer>
@@ -1180,9 +1192,11 @@
     var code = btn.parentElement.querySelector('code');
     var text = code.textContent;
     function ok() {
-      var was = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(function () { btn.textContent = was; }, 1500);
+      var label = btn.querySelector('.copy-label') || btn;
+      label.textContent = 'Copied';
+      btn.classList.add('copied');
+      clearTimeout(btn.copyTimer);
+      btn.copyTimer = setTimeout(function () { label.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
     }
     function fallback() {
       var range = document.createRange();
@@ -1334,6 +1348,7 @@
 })();
 </script>
 
+<script defer src="ui.js"></script>
 <script defer src="visit-log.js" data-endpoint="https://de10-lite-visits.eyantoun.workers.dev/visit"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b46c673f437f4281af922e59faf29492"}'></script>

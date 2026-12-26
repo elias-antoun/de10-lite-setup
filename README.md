@@ -166,6 +166,12 @@ owners.
 newest release. To publish a new zip, draft a release and attach the file under
 that exact name — the link never changes and old releases stay available.
 
+**Interactions.** `ui.js` and `ui.css` add the theme toggle, search (Ctrl+K), board
+hotspots, the simulated adder, undo and so on, on top of a page that works without them:
+delete their two tags from `index.html` and the guide is plain again. They are ported to
+plain JS from [ui lab](https://github.com/xevrion/ui-lab) by Yash Bavadiya (MIT, see
+`LICENSES/ui-lab-MIT.txt`). Press `?` on the page for the keyboard shortcuts.
+
 **Editing the page.** The guide's markup, styles, and workflow are in
 `index.html`: no build step is required. `img/board.png` is the diagram.
 `.nojekyll` tells Pages to serve files
