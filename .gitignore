@@ -11,3 +11,5 @@ exports/
 .superpowers/
 analytics/
 docs/
+test-results/
+playwright-report/

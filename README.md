@@ -178,6 +178,12 @@ plain JS from [ui lab](https://github.com/xevrion/ui-lab) by Yash Bavadiya (MIT,
 as-is rather than running them through Jekyll. Commit and Pages redeploys within
 a minute.
 
+**Tests.** `npm install`, `npx playwright install --with-deps chromium` once (it asks for
+your password), then `npm test`. They open the page in a real browser and check the
+interactions, the simulated adder against `adder_top.v` for all 512 inputs, and the phone
+layout. They serve the folder themselves and are not counted as visits. The page itself
+needs none of this.
+
 **Private visit logs.** `visit-log.js` sends each page load to a Cloudflare
 Worker that stores it in a D1 database for 30 days: IP, network provider,
 country, browser and device, an anonymous ID kept in the browser, how many guide

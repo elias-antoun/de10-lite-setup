@@ -1,0 +1,11 @@
+{
+  "name": "de10-lite-setup",
+  "private": true,
+  "description": "DE10-Lite setup and lab guide",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
